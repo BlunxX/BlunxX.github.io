@@ -3,177 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="BlunX - 前端踩坑之路">
     <title>BlunX - 前端踩坑之路</title>
-
-    <!-- Favicon -->
-    <link rel="icon" href="https://s1.ax1x.com/2022/07/12/jgZjfK.jpg">
-
-    <!-- Preconnect for faster resource loading -->
-    <link rel="preconnect" href="https://cdn.staticfile.org">
-    <link rel="dns-prefetch" href="https://cdn.staticfile.org">
-    <link rel="preconnect" href="https://s1.ax1x.com">
-
-    <!-- Critical CSS (inline for faster first paint) -->
-    <style>
-        *{margin:0;padding:0;box-sizing:border-box}
-        body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.6;color:#333;background:#f6f8fa}
-        #loading{position:fixed;top:0;left:0;width:100%;height:100%;background:#f6f8fa;display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .3s}
-        .loader{width:40px;height:40px;border:3px solid #e6efff;border-top-color:#8ab5ff;border-radius:50%;animation:spin .8s linear infinite}
-        @keyframes spin{to{transform:rotate(360deg)}}
-    </style>
-
-    <!-- Deferred CSS -->
-    <link rel="stylesheet" href="/css/particlex.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="/css/fonts.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="/css/particlex.css"><link rel="stylesheet" href="/css/fonts.min.css"></noscript>
-
-    <!-- Deferred Scripts (non-critical) -->
-    <script src="https://cdn.staticfile.org/font-awesome/6.1.1/css/all.min.css" defer></script>
-    <script src="https://cdn.staticfile.org/instant.page/5.1.0/instantpage.min.js" type="module" defer></script>
-    <script src="https://cdn.staticfile.org/highlight.js/11.5.1/highlight.min.js" defer></script>
-    <script src="https://busuanzi.9426.life/workspace/busuanzi/2.3/busuanzi.pure.mini.js" defer async></script>
-
-    <!-- Vue 3 (async load) -->
-    <script src="https://cdn.staticfile.org/vue/3.2.33/vue.global.prod.min.js" async></script>
+    <meta name="description" content="BlunX - 前端踩坑之路，记录前端开发、Vue、Hexo、工具使用踩坑与技术笔记。">
+    <meta name="author" content="BlunX">
+    <meta name="keywords" content="BlunX, 前端, Hexo, Vue, 博客, 踩坑">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#4a90e2">
+    <link rel="canonical" href="https://blunxx.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BlunX - 前端踩坑之路">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="BlunX - 前端踩坑之路">
+    <meta property="og:description" content="BlunX - 前端踩坑之路，记录前端开发、Vue、Hexo、工具使用踩坑与技术笔记。">
+    <meta property="og:url" content="https://blunxx.github.io/">
+    <meta property="og:image" content="https://blunxx.github.io/img/og-cover.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="BlunX - 前端踩坑之路">
+    <meta name="twitter:description" content="BlunX - 前端踩坑之路，记录前端开发、Vue、Hexo、工具使用踩坑与技术笔记。">
+    <meta name="twitter:image" content="https://blunxx.github.io/img/og-cover.jpg">
+    <link rel="icon" type="image/png" href="/img/favicon.png">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preconnect" href="https://s1.ax1x.com" crossorigin>
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/fonts.min.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BlunX - 前端踩坑之路","url":"https://blunxx.github.io","description":"BlunX - 前端踩坑之路，记录前端开发、Vue、Hexo、工具使用踩坑与技术笔记。","author":{"@type":"Person","name":"BlunX"},"inLanguage":"zh-CN"}</script>
+    <meta name="generator" content="Hexo 6.2.0">
 </head>
 <body>
-    <!-- Loading Animation -->
-    <div id="loading">
-        <div class="loader"></div>
-    </div>
-
-    <div id="layout" v-bind:class="{ show_page: show_page }">
-        <!-- Navigation -->
-        <nav id="menu" v-bind:class="{ 'menu-color': true }">
-            <div class="menu-wrap">
-                <a href="/" class="menu-logo">BlunX</a>
-                <div class="menu-links">
-                    <a href="/">home</a>
-                    <a href="/about/">about</a>
-                    <a href="/archives/">archives</a>
-                    <a href="/categories/">categories</a>
-                    <a href="/tags/">tags</a>
-                </div>
-                <span class="menu-icon" @click="menu_show = !menu_show">
-                    <i class="fas fa-bars"></i>
-                </span>
-            </div>
-            <!-- Mobile Menu -->
-            <div class="menu-mobile" v-show="menu_show">
-                <a href="/" @click="menu_show = false">home</a>
-                <a href="/about/" @click="menu_show = false">about</a>
-                <a href="/archives/" @click="menu_show = false">archives</a>
-                <a href="/categories/" @click="menu_show = false">categories</a>
-                <a href="/tags/" @click="menu_show = false">tags</a>
-            </div>
-        </nav>
-
-        <!-- Home Header -->
-        <header id="home-head">
-            <div class="home-head-wrap">
-                <img src="https://s1.ax1x.com/2022/08/25/v2PiE4.png" alt="background" class="home-bg" loading="lazy">
-                <div class="home-head-info">
-                    <h1>BlunX</h1>
-                    <p>前端踩坑之路</p>
-                </div>
-                <div class="home-head-arrow" @click="home_click">
-                    <i class="fas fa-chevron-down"></i>
-                </div>
-            </div>
-        </header>
-
-        <!-- Posts -->
-        <div id="home-posts-wrap">
-            <div class="home-posts">
-                <!-- Post Cards -->
-                <div class="post">
-                    <div class="post-time">2022/7/31</div>
-                    <div class="post-title"><a href="/2022/07/31/在线查看office/">在线查看Office</a></div>
-                    <div class="post-tags"><a href="/tags/tools/">tools</a></div>
-                </div>
-                <div class="post">
-                    <div class="post-time">2022/6/27</div>
-                    <div class="post-title"><a href="/2022/06/27/Echarts/">Echarts</a></div>
-                    <div class="post-tags"><a href="/tags/tools/">tools</a> <a href="/tags/echarts/">echarts</a></div>
-                </div>
-                <div class="post">
-                    <div class="post-time">2022/6/26</div>
-                    <div class="post-title"><a href="/2022/06/26/按钮回显功能/">按钮回显功能</a></div>
-                    <div class="post-tags"><a href="/tags/tools/">tools</a> <a href="/tags/VUE/">VUE</a></div>
-                </div>
-                <div class="post">
-                    <div class="post-time">2022/6/25</div>
-                    <div class="post-title"><a href="/2022/06/25/Node和node-Sass版本兼容问题/">Node和node-Sass版本兼容问题</a></div>
-                    <div class="post-tags"><a href="/tags/tools/">tools</a></div>
-                </div>
-                <div class="post">
-                    <div class="post-time">2022/6/22</div>
-                    <div class="post-title"><a href="/2022/06/22/运行Cmd出现在此系统上禁止运行脚本/">运行Cmd出现在此系统上禁止运行脚本</a></div>
-                    <div class="post-tags"><a href="/tags/tools/">tools</a></div>
-                </div>
-                <div class="post">
-                    <div class="post-time">2022/6/22</div>
-                    <div class="post-title"><a href="/2022/06/22/Git的使用/">Git的使用</a></div>
-                    <div class="post-tags"><a href="/tags/tools/">tools</a></div>
-                </div>
-                <div class="post">
-                    <div class="post-time">2022/6/21</div>
-                    <div class="post-title"><a href="/2022/06/21/切换NPM镜像/">切换NPM镜像</a></div>
-                    <div class="post-tags"><a href="/tags/tools/">tools</a></div>
-                </div>
-                <div class="post">
-                    <div class="post-time">2022/6/13</div>
-                    <div class="post-title"><a href="/2022/06/13/谷歌浏览器插件无法安装问题/">谷歌浏览器插件无法安装问题</a></div>
-                    <div class="post-tags"><a href="/tags/tools/">tools</a></div>
-                </div>
-                <div class="post">
-                    <div class="post-time">2022/6/12</div>
-                    <div class="post-title"><a href="/2022/06/12/Hexo-Blog搭建/">Hexo-Blog搭建</a></div>
-                    <div class="post-tags"><a href="/tags/hexo/">hexo</a></div>
-                </div>
-                <div class="post">
-                    <div class="post-time">2022/6/8</div>
-                    <div class="post-title"><a href="/2022/06/08/Hello-World/">Hello World</a></div>
-                    <div class="post-tags"><a href="/tags/hexo/">hexo</a></div>
-                </div>
-            </div>
-
-            <!-- Sidebar Card -->
-            <div id="home-card">
-                <div class="card-content">
-                    <img src="https://s1.ax1x.com/2022/07/12/jgZjfK.jpg" alt="avatar" class="card-avatar" loading="lazy">
-                    <div class="card-info">
-                        <h3>BlunX</h3>
-                        <p>努力的前端萌新~</p>
-                    </div>
-                    <div class="card-links">
-                        <a href="https://github.com/BlunxX" target="_blank"><i class="fab fa-github"></i></a>
-                        <a href="mailto:blunxx@163.com"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
+<nav id="menu">
+    <div class="menu-wrap">
+        <a href="/" class="menu-logo">BlunX</a>
+        <div class="menu-links">
+        <a href="/">home</a>
+        <a href="/about/">about</a>
+        <a href="/archives/">archives</a>
+        <a href="/categories/">categories</a>
+        <a href="/tags/">tags</a>
         </div>
-
-        <!-- Footer -->
-        <footer id="footer">
-            <div class="footer-wrap">
-                <p>© 2022 - 2022 BlunX</p>
-                <p>Powered by <a href="https://hexo.io/" target="_blank">Hexo</a> Engine | <a href="https://github.com/BlunxX/BlunxX.github.io" target="_blank">Particle Theme</a></p>
-                <p id="busuanzi_container_site_pv">
-                    访问 <span id="busuanzi_value_site_pv">-</span> 次
-                </p>
-            </div>
-        </footer>
+        <button class="menu-icon" type="button" aria-label="展开导航菜单" aria-expanded="false">&#9776;</button>
     </div>
-
-    <!-- Image Lightbox -->
-    <div id="img_show">
-        <img id="img_content" src="" alt="lightbox">
+    <div class="menu-mobile">
+        <a href="/">home</a>
+        <a href="/about/">about</a>
+        <a href="/archives/">archives</a>
+        <a href="/categories/">categories</a>
+        <a href="/tags/">tags</a>
     </div>
-
-    <!-- Main JS -->
-    <script src="/js/particlex.js" defer></script>
-    <script src="/js/showimg.js" defer></script>
+</nav>
+<header id="home-head">
+    <div class="home-head-wrap">
+        <img src="https://s1.ax1x.com/2022/08/25/v2PiE4.png" alt="背景图" class="home-bg" onerror="this.style.display='none'">
+        <div class="home-head-info"><h1>BlunX</h1><p>前端踩坑之路</p></div>
+        <button class="home-head-arrow" type="button" aria-label="向下滚动">&#8964;</button>
+    </div>
+</header>
+<div id="home-posts-wrap">
+    <div class="home-posts">
+        <div class="post">
+            <div class="post-time">2022/7/31</div>
+            <div class="post-title"><a href="/2022/07/31/在线查看office/">在线查看Office</a></div>
+            <div class="post-tags"><a href="/tags/tools/">tools</a></div>
+        </div>
+        <div class="post">
+            <div class="post-time">2022/6/27</div>
+            <div class="post-title"><a href="/2022/06/27/echarts/">Echarts</a></div>
+            <div class="post-tags"><a href="/tags/tools/">tools</a> <a href="/tags/echarts/">echarts</a></div>
+        </div>
+        <div class="post">
+            <div class="post-time">2022/6/26</div>
+            <div class="post-title"><a href="/2022/06/26/vue-keepalive/">按钮回显功能</a></div>
+            <div class="post-tags"><a href="/tags/tools/">tools</a> <a href="/tags/VUE/">VUE</a></div>
+        </div>
+        <div class="post">
+            <div class="post-time">2022/6/25</div>
+            <div class="post-title"><a href="/2022/06/25/node-sass/">Node和node-Sass 版本兼容问题</a></div>
+            <div class="post-tags"><a href="/tags/tools/">tools</a></div>
+        </div>
+        <div class="post">
+            <div class="post-time">2022/6/22</div>
+            <div class="post-title"><a href="/2022/06/22/github-use/">Git的使用</a></div>
+            <div class="post-tags"><a href="/tags/tools/">tools</a></div>
+        </div>
+        <div class="post">
+            <div class="post-time">2022/6/22</div>
+            <div class="post-title"><a href="/2022/06/22/cmd-qs/">运行Cmd出现在此系统上禁止运行脚本</a></div>
+            <div class="post-tags"><a href="/tags/tools/">tools</a></div>
+        </div>
+        <div class="post">
+            <div class="post-time">2022/6/21</div>
+            <div class="post-title"><a href="/2022/06/21/npm-jingxiang/">切换NPM镜像</a></div>
+            <div class="post-tags"><a href="/tags/tools/">tools</a></div>
+        </div>
+        <div class="post">
+            <div class="post-time">2022/6/13</div>
+            <div class="post-title"><a href="/2022/06/13/chrometools/">谷歌浏览器插件无法安装问题</a></div>
+            <div class="post-tags"><a href="/tags/tools/">tools</a></div>
+        </div>
+        <div class="post">
+            <div class="post-time">2022/6/12</div>
+            <div class="post-title"><a href="/2022/06/12/Hexo-blog搭建/">Hexo-Blog搭建</a></div>
+            <div class="post-tags"><a href="/tags/hexo/">hexo</a></div>
+        </div>
+        <div class="post">
+            <div class="post-time">2022/6/8</div>
+            <div class="post-title"><a href="/2022/06/08/World/">Hello World</a></div>
+            <div class="post-tags"><a href="/tags/hexo/">hexo</a></div>
+        </div>
+    </div>
+    <div id="home-card"><div class="card-content">
+        <img src="/img/avatar.jpg" alt="avatar" class="card-avatar">
+        <div class="card-info"><h3>BlunX</h3><p>努力的前端萌新~</p></div>
+        <div class="card-links"><a href="https://github.com/BlunxX" target="_blank" rel="noopener">GitHub</a><a href="mailto:blunxx@163.com">Email</a></div>
+    </div></div>
+</div>
+<footer id="footer">
+    <div class="footer-wrap">
+        <p>&copy; 2022 - 2022 BlunX</p>
+        <p>Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> Engine | <a href="https://github.com/BlunxX/BlunxX.github.io" target="_blank" rel="noopener">Particle Theme</a></p>
+        <p><a href="https://github.com/BlunxX" target="_blank" rel="noopener">GitHub</a> &middot; <a href="mailto:blunxx@163.com">blunxx@163.com</a></p>
+    </div>
+</footer>
+<div id="img_show"><img id="img_content" src="" alt="图片预览"></div>
+<script src="/js/site.js" defer></script>
 </body>
 </html>
