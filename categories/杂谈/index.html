@@ -1,137 +1,57 @@
-
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Categories: 杂谈 | BlunX</title>
+    <meta name="description" content="Categories: 杂谈 - BlunX 博客的文章列表。">
     <meta name="author" content="BlunX">
-    <meta name="description" content="">
-    <meta name="keywords" content="">
-    <link rel="icon" href="https://s1.ax1x.com/2022/07/12/jgZjfK.jpg">
-    <script src="https://cdn.staticfile.org/instant.page/5.1.0/instantpage.min.js" type="module"></script>
-    <script src="https://cdn.staticfile.org/font-awesome/6.1.1/js/all.min.js"></script>
+    <meta name="keywords" content="BlunX, 前端, 博客, 归档, 分类, 标签">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#4a90e2">
+    <link rel="canonical" href="https://blunxx.github.io/categories/%E6%9D%82%E8%B0%88/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BlunX - 前端踩坑之路">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Categories: 杂谈 | BlunX">
+    <meta property="og:description" content="Categories: 杂谈 - BlunX 博客的文章列表。">
+    <meta property="og:url" content="https://blunxx.github.io/categories/%E6%9D%82%E8%B0%88/">
+    <meta property="og:image" content="https://blunxx.github.io/img/og-cover.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Categories: 杂谈 | BlunX">
+    <meta name="twitter:description" content="Categories: 杂谈 - BlunX 博客的文章列表。">
+    <meta name="twitter:image" content="https://blunxx.github.io/img/og-cover.jpg">
+    <link rel="icon" type="image/png" href="/img/favicon.png">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preconnect" href="https://s1.ax1x.com" crossorigin>
+    <link rel="stylesheet" href="/css/site.css">
     <link rel="stylesheet" href="/css/fonts.min.css">
-    <link rel="stylesheet" href="/css/particlex.css">
-    <script src="https://cdn.staticfile.org/vue/3.2.33/vue.global.prod.min.js"></script>
-<meta name="generator" content="Hexo 6.2.0"></head>
-
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Categories: 杂谈 | BlunX","url":"https://blunxx.github.io/categories/%E6%9D%82%E8%B0%88/","description":"Categories: 杂谈 - BlunX 博客的文章列表。","isPartOf":{"@type":"WebSite","name":"BlunX - 前端踩坑之路","url":"https://blunxx.github.io"},"inLanguage":"zh-CN"}</script>
+    <meta name="generator" content="Hexo 6.2.0">
+</head>
 <body>
-    <div id="loading"
-        style="height:100vh;width:100vw;position:fixed;display:flex;z-index:200;justify-content:space-between;background:#fff;transition:opacity 0.3s ease-out">
-        <div style="position:fixed;height:100vh;width:100vw;display:flex;justify-content:center;align-items:center">
-            <div id="loadcontent"
-                style="width:50vmin;height:50vmin;padding:50px;border-radius:50%;display:flex;justify-content:center;align-items:center;border:solid 10px #a3ddfb;text-align:center">
-                <div>
-                    <h2>LOADING...</h2>
-                    <p style="word-break:keep-all"></p>
-                    <div><img alt="loading" src="/loading.gif"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div id="layout">
-        <i data-fa-symbol="calendar-solid" class="fa-solid fa-calendar fa-fw"></i>
-        <i data-fa-symbol="bookmark-solid" class="fa-solid fa-bookmark fa-fw"></i>
-        <i data-fa-symbol="tags-solid" class="fa-solid fa-tags fa-fw"></i>
-        <transition name="into">
-            <div v-show="show_page" style="display: -not-none">
-                <div id="menu_show">
-                     
 <nav id="menu">
-    <div class="desktop-menu">
-        <a href="/">
-            <span class="title">BlunX</span>
-        </a>
-        
-        <a href="/">
-            <i class="fa-solid fa-house fa-fw"></i>
-            <span>&ensp;home</span>
-        </a>
-        
-        <a href="/about">
-            <i class="fa-solid fa-id-card fa-fw"></i>
-            <span>&ensp;about</span>
-        </a>
-        
-        <a href="/archives">
-            <i class="fa-solid fa-box-archive fa-fw"></i>
-            <span>&ensp;archives</span>
-        </a>
-        
-        <a href="/categories">
-            <i class="fa-solid fa-bookmark fa-fw"></i>
-            <span>&ensp;categories</span>
-        </a>
-        
-        <a href="/tags">
-            <i class="fa-solid fa-tags fa-fw"></i>
-            <span>&ensp;tags</span>
-        </a>
-        
+    <div class="menu-wrap">
+        <a href="/" class="menu-logo">BlunX</a>
+        <div class="menu-links">
+        <a href="/">home</a>
+        <a href="/about/">about</a>
+        <a href="/archives/">archives</a>
+        <a href="/categories/">categories</a>
+        <a href="/tags/">tags</a>
+        </div>
+        <button class="menu-icon" type="button" aria-label="展开导航菜单" aria-expanded="false">&#9776;</button>
     </div>
-    <div :class="'phone-menu ' + menu_show" id="phone-menu">
-        <div class="curtain" @click="menu_show = !menu_show" v-show="menu_show"></div>
-        <div :class="'title'" @click="menu_show = !menu_show">
-            <i class="fa-solid fa-bars fa-fw"></i>
-            <span>&emsp;BlunX</span>
-        </div>
-        <transition name="slide">
-        <div class="items" v-show="menu_show">
-            
-            <a href="/">
-                <div class="item">
-                    <div style="min-width: 20px; max-width: 50px; width: 10%">
-                        <i class="fa-solid fa-house fa-fw"></i>
-                    </div>
-                    <div style="min-width: 100px; max-width: 150%; width: 20%">home</div>
-                </div>
-            </a>
-            
-            <a href="/about">
-                <div class="item">
-                    <div style="min-width: 20px; max-width: 50px; width: 10%">
-                        <i class="fa-solid fa-id-card fa-fw"></i>
-                    </div>
-                    <div style="min-width: 100px; max-width: 150%; width: 20%">about</div>
-                </div>
-            </a>
-            
-            <a href="/archives">
-                <div class="item">
-                    <div style="min-width: 20px; max-width: 50px; width: 10%">
-                        <i class="fa-solid fa-box-archive fa-fw"></i>
-                    </div>
-                    <div style="min-width: 100px; max-width: 150%; width: 20%">archives</div>
-                </div>
-            </a>
-            
-            <a href="/categories">
-                <div class="item">
-                    <div style="min-width: 20px; max-width: 50px; width: 10%">
-                        <i class="fa-solid fa-bookmark fa-fw"></i>
-                    </div>
-                    <div style="min-width: 100px; max-width: 150%; width: 20%">categories</div>
-                </div>
-            </a>
-            
-            <a href="/tags">
-                <div class="item">
-                    <div style="min-width: 20px; max-width: 50px; width: 10%">
-                        <i class="fa-solid fa-tags fa-fw"></i>
-                    </div>
-                    <div style="min-width: 100px; max-width: 150%; width: 20%">tags</div>
-                </div>
-            </a>
-            
-        </div>
-        </transition>
+    <div class="menu-mobile">
+        <a href="/">home</a>
+        <a href="/about/">about</a>
+        <a href="/archives/">archives</a>
+        <a href="/categories/">categories</a>
+        <a href="/tags/">tags</a>
     </div>
 </nav>
-                </div>
-                <div id="main">
-                     
+<main id="main">
 <div class="categories-tags">
     
     <div class="all-s">
@@ -139,9 +59,7 @@
         
         <span>
             <a href="/categories/杂谈/" style="background: linear-gradient(120deg, #9abbf7 0%, #ffbbf4 100%)">
-                <span class="icon">
-                    <svg class="fa-icon"><use xlink:href="#bookmark-solid"></use></svg>
-                </span>
+                
                 杂谈
             </a>
         </span>
@@ -149,9 +67,7 @@
         
         <span>
             <a href="/categories/技术/" style="background: #00bcd4">
-                <span class="icon">
-                    <svg class="fa-icon"><use xlink:href="#bookmark-solid"></use></svg>
-                </span>
+                
                 技术
             </a>
         </span>
@@ -159,9 +75,7 @@
         
         <span>
             <a href="/categories/工具/" style="background: #ff7d73">
-                <span class="icon">
-                    <svg class="fa-icon"><use xlink:href="#bookmark-solid"></use></svg>
-                </span>
+                
                 工具
             </a>
         </span>
@@ -179,23 +93,19 @@
                 <div class="info">
                     
                     <span class="category">
-                        <a href="/categories/杂谈">
-                            <span class="icon">
-                                <svg class="fa-icon"><use xlink:href="#bookmark-solid"></use></svg>
-                            </span>
+                        <a href="/categories/杂谈/">
+                            
                             杂谈
                         </a>
                     </span>
                     
                     
                     <span class="tags">
-                        <span class="icon">
-                            <svg class="fa-icon"><use xlink:href="#tags-solid"></use></svg>
-                        </span>
+                        
                         
                         <span class="tag">
                             
-                            <a href="/tags/hexo" style="color: #00a596">
+                            <a href="/tags/hexo/" style="color: #00a596">
                                 hexo
                             </a>
                         </span>
@@ -208,51 +118,15 @@
         
     </div>
 </div>
-                     
+</main>
 <footer id="footer">
     <div class="footer-wrap">
-        <div>
-            © 2022 - 2022 BlunX
-            <span class="footer-icon">
-                <i class="fa-solid fa-font-awesome fa-fw"></i>
-            </span>
-            @BlunX
-        </div>
-        <div></div>
-        <div>Based on the <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo Engine</a> & <a
-                target="_blank" rel="noopener" href="https://github.com/korilin/hexo-theme-particle">Particle Theme</a></div>
-        
+        <p>&copy; 2022 - 2022 BlunX</p>
+        <p>Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> Engine | <a href="https://github.com/BlunxX/BlunxX.github.io" target="_blank" rel="noopener">Particle Theme</a></p>
+        <p><a href="https://github.com/BlunxX" target="_blank" rel="noopener">GitHub</a> &middot; <a href="mailto:blunxx@163.com">blunxx@163.com</a></p>
     </div>
-    
-        <!-- 不蒜子统计 -->
-        <span id="busuanzi_container_site_pv">
-                本站总访问量<span id="busuanzi_value_site_pv"></span>次
-        </span>
-        <span class="post-meta-divider">|</span>
-        <span id="busuanzi_container_site_uv" style='display:none'>
-                本站访客数<span id="busuanzi_value_site_uv"></span>人
-        </span>
-        <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-  
 </footer>
-                </div>
-            </div>
-        </transition>
-        <div id="img_show">
-            <img id="img_content" alt="img_show">
-        </div>
-    </div>
-    <script src="https://cdn.staticfile.org/highlight.js/11.5.1/highlight.min.js"></script>
-    <script src="/js/particlex.js"></script>
-    <script src="/js/showimg.js"></script>
-    
-
-<script>
-            window.imageLazyLoadSetting = {
-                isSPA: false,
-                preloadRatio: 1,
-                processImages: null,
-            };
-        </script><script>window.addEventListener("load",function(){var t=/\.(gif|jpg|jpeg|tiff|png)$/i,r=/^data:image\/[a-z]+;base64,/;Array.prototype.slice.call(document.querySelectorAll("img[data-original]")).forEach(function(a){var e=a.parentNode;"A"===e.tagName&&(e.href.match(t)||e.href.match(r))&&(e.href=a.dataset.original)})});</script><script>!function(n){n.imageLazyLoadSetting.processImages=o;var e=n.imageLazyLoadSetting.isSPA,i=n.imageLazyLoadSetting.preloadRatio||1,r=Array.prototype.slice.call(document.querySelectorAll("img[data-original]"));function o(){e&&(r=Array.prototype.slice.call(document.querySelectorAll("img[data-original]")));for(var t,a=0;a<r.length;a++)0<=(t=(t=r[a]).getBoundingClientRect()).bottom&&0<=t.left&&t.top<=(n.innerHeight*i||document.documentElement.clientHeight*i)&&function(){var t,e,n,i,o=r[a];t=o,e=function(){r=r.filter(function(t){return o!==t})},n=new Image,i=t.getAttribute("data-original"),n.onload=function(){t.src=i,e&&e()},t.src!==i&&(n.src=i)}()}o(),n.addEventListener("scroll",function(){var t,e;t=o,e=n,clearTimeout(t.tId),t.tId=setTimeout(function(){t.call(e)},500)})}(this);</script></body>
-
+<div id="img_show"><img id="img_content" src="" alt="图片预览"></div>
+<script src="/js/site.js" defer></script>
+</body>
 </html>
